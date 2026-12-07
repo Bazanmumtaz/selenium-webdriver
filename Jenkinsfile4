@@ -1,10 +1,43 @@
+
 pipeline {
-  agent any
-  stages {
-    stage('Test') {
-      steps {
-        sh 'python3 TestScriptApril042026.py'
-      }
+    agent any
+
+    stages {
+        stage('Checkout') {
+            steps {
+                git branch: 'master',
+                    url: 'https://github.com/Bazanmumtaz/selenium-webdriver'
+            }
+        }
+
+        stage('Selenium Test') {
+            steps {
+                sh '''
+                    /opt/selenium-venv/bin/python TestScriptApril042026.py
+                '''
+            }
+        }
     }
 }
+
+pipeline {
+    agent any
+
+    stages {
+        stage('Checkout') {
+            steps {
+                git branch: 'master',
+                    url: 'https://github.com/Bazanmumtaz/selenium-webdriver'
+            }
+        }
+
+        stage('Selenium Test') {
+            steps {
+                sh '''
+                    /opt/selenium-venv/bin/python TestScriptApril042026.py
+                '''
+            }
+        }
+    }
 }
+
